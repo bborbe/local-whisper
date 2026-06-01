@@ -125,7 +125,7 @@ extern "C" fn audio_callback(samples: *const f32, count: c_int) {
 
                 if let Err(err) = stream_audio_chunk_and_emit(
                     slice,
-                    language.as_deref().unwrap_or("ja"),
+                    language.as_deref().unwrap_or("auto"),
                     TranscriptionSource::System,
                     session_id_counter,
                     false,
@@ -257,7 +257,7 @@ fn queue_system_audio_transcription(
         let language = language
             .map(|s| s.to_string())
             .or_else(|| state_guard.language.clone())
-            .or_else(|| Some("ja".to_string()));
+            .or_else(|| Some("auto".to_string()));
         let session_id_counter = state_guard
             .transcription_state(TranscriptionSource::System)
             .session_id_counter;

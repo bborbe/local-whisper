@@ -352,7 +352,7 @@ fn transcribe_and_emit(
         let lang = language
             .clone()
             .or_else(|| state_guard.language.clone())
-            .unwrap_or_else(|| "ja".to_string());
+            .unwrap_or_else(|| "auto".to_string());
         let source_state = state_guard.transcription_state(source).clone();
         (lang, source_state)
     };

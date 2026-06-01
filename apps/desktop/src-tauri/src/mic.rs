@@ -151,7 +151,7 @@ pub async fn start_mic_stream(app_handle: AppHandle, language: Option<String>) -
                                 let language = state
                                     .language
                                     .clone()
-                                    .unwrap_or_else(|| "ja".to_string());
+                                    .unwrap_or_else(|| "auto".to_string());
                                 let session_id_counter = state
                                     .transcription_state(TranscriptionSource::Mic)
                                     .session_id_counter;

@@ -116,7 +116,7 @@ impl WhisperContext {
     }
 
     pub fn transcribe(&self, audio_data: &[f32]) -> Result<String, WhisperError> {
-        self.transcribe_with_language(audio_data, "ja")
+        self.transcribe_with_language(audio_data, "auto")
     }
 
     pub fn set_params(&mut self, params: WhisperParams) {
@@ -143,7 +143,12 @@ impl WhisperContext {
         params.set_print_realtime(false);
         params.set_print_timestamps(false);
         params.set_translate(false);
-        params.set_language(Some(language));
+        // "auto" sentinel → None lets whisper.cpp auto-detect the language
+        if language == "auto" {
+            params.set_language(None);
+        } else {
+            params.set_language(Some(language));
+        }
         params.set_n_threads(num_cpus());
         params.set_single_segment(false);
         params.set_audio_ctx(self.params.audio_ctx);
